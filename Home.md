@@ -18,7 +18,7 @@ We build on AWS Batch, but substantially restrict our use of its features in way
 
 We match our jobs to instances 1:1, opting out of the container packing features of AWS Batch.  Each of our jobs may use all the resources of the instance it's running on, including all "local" NVME devices.  Big static reference downloads may persist on an instance from one job to the next.
 
-We match our queues to compute environments 1:1, opting out of the prioritization and scheduling features of AWS Batch.  The `pairani` queue is backed by a single homogeneous compute environment consisting entirely of high-resource instances.  Similar with `pairani-small`.  When you submit a job to a queue, you know exactly what type of instance it will run on, and that it can use that entire instance.
+We match our queues to compute environments 1:1, opting out of the prioritization and scheduling features of AWS Batch.  The `pairani` queue is backed by a single homogeneous compute environment consisting entirely of high-resource instances.  Similar with `pairani-small`.  When we submit a job to a queue, we know exactly what type of instance it will run on, and that it can use that entire instance.
 
 We measure and monitor utilization before and after a computation is submitted to run in AWS Batch;  that way we know the optimal instance size for each job.
 
