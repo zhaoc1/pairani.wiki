@@ -30,6 +30,10 @@ When ready, we take full advantage of AWS scale by briefly increasing minCapacit
 
 When possible, our jobs stream data directly from/to S3.  Downloading to a file makes sense only for reference data that will be used multiple times.
 
+###  LZ4 > GZIP > BZIP2
+
+Bandwidth is plentiful when streaming from S3.   Decompression speed is more important than compression ratio.
+
 ## Managing Container Images
 
 ## Submitting Jobs
