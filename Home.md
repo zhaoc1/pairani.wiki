@@ -1,24 +1,24 @@
 ## Compute Architecture And Philosophy
 
-We build on AWS Batch and S3 to achieve elastic scaling for our workloads.  Our goal is to reduce time to results without increasing cost.
+We build on AWS Batch and S3 to achieve elastic scaling for our workloads.  Our goal is to reduce time to results without increasing cost.  With AWS Batch, less is more -- we use only a small subset of its features, but use it well.
 
 ### Economies Of Scale
 
-In order to minimize cost and elapsed time, we match our Batch queues to compute environments 1:1, side-stepping all prioritization and scheduling features of AWS Batch.  We use two queues:
+We amortize high init costs (e.g. large reference downloads) and minimize I/O by using large instances with a lot of RAM.  We use two queues:
 
   * The `pairani` queue is backed by a single homogeneous compute environment consisting entirely of high-resource instances, ideal for jobs with 
 
-      * high memory requirements
-      * substantial init costs (e.g., large reference downloads)
+      * large memory requirements
+      * substantial init costs
       * high parallelism
 
   * The `pairani-small` queue is backed by a single homogenous compute environment consisting entirely of low-resource instances, which we use for longer-running jobs with inherently low degree of parallelism.
 
+We match our Batch queues to compute environments 1:1, side-stepping all prioritization and scheduling features of AWS Batch.  When we submit a job to a queue, we know exactly what type of instance it will run on, and that it can use that entire instance.
+
 ###  No Container Packing
 
 We match our jobs to instances 1:1, opting out of the container packing features of AWS Batch.  That way, each of our jobs may use all the resources of the instance it's running on -- including "local" NVME devices, where big reference downloads left behind by a job may be used by subsequent jobs.
-
-When we submit a job to a queue, we know exactly what type of instance it will run on, and that it can use that entire instance.
 
 ###  Test Small, Scale Big
 
