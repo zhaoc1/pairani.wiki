@@ -32,7 +32,7 @@ When possible, our jobs stream data directly from/to S3.  Downloading to a file 
 
 ###  LZ4 > GZIP > BZIP2
 
-Bandwidth is plentiful when streaming from S3.   Decompression speed is more important than compression ratio.
+Bandwidth is plentiful when streaming from S3.   Decompression speed is more valuable than compression ratio.
 
 ## Managing Container Images
 
