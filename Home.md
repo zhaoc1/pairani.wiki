@@ -16,6 +16,8 @@ We match our Batch queues to compute environments 1:1, side-stepping all priorit
 
   * The `pairani-small` queue is backed by a single homogenous compute environment consisting entirely of low-resource instances, which we use for longer-running jobs with inherently low degree of parallelism.
 
+We may further optimize the small queue with additional compute environments depending on the nature of workloads that emerge.
+
 
 ###  No Container Packing
 
