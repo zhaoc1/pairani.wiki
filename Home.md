@@ -1,10 +1,12 @@
-## Compute Architecture And Philosophy
+## Compute Architecture
 
-We build on AWS Batch and S3 to achieve elastic scaling for our workloads.  Our goal is to reduce time to results without increasing cost.  With AWS Batch, less is more -- we use only a small subset of its features, but use it well.
+We build on AWS Batch and S3 to achieve elastic scaling for our workloads.  Our goal is to reduce time to results without noticeably increasing cost.  With AWS Batch, we have found that less is more -- we use only a small subset of its features, helping achieve predictable and consistent performance.
 
 ### Economies Of Scale
 
-We amortize high init costs (e.g. large reference downloads) and minimize I/O by using large instances with a lot of RAM.  We use two queues:
+With compute nodes, more is more.  We amortize high init costs (e.g. large reference downloads) and minimize I/O by using large instances with a lot of RAM.
+
+We match our Batch queues to compute environments 1:1, side-stepping all prioritization and scheduling features of AWS Batch.  When we submit a job to a queue, we know exactly what type of instance our job will run on, and that it will be the only job running on that instance.
 
   * The `pairani` queue is backed by a single homogeneous compute environment consisting entirely of high-resource instances, ideal for jobs with 
 
@@ -14,7 +16,6 @@ We amortize high init costs (e.g. large reference downloads) and minimize I/O by
 
   * The `pairani-small` queue is backed by a single homogenous compute environment consisting entirely of low-resource instances, which we use for longer-running jobs with inherently low degree of parallelism.
 
-We match our Batch queues to compute environments 1:1, side-stepping all prioritization and scheduling features of AWS Batch.  When we submit a job to a queue, we know exactly what type of instance it will run on, and that it can use that entire instance.
 
 ###  No Container Packing
 
