@@ -88,6 +88,6 @@ docker login -u AWS -p <......very long key......> https://NNNNNNNNNNNN.dkr.ecr.
 docker push NNNNNNNNNNNN.dkr.ecr.us-west-2.amazonaws.com/pairani:latest
 ```
 
-These steps need to be repeated every time you change the Dockerfile and rebuild the image, for your AWS Batch to be able to pick up the changes and run their containers from the new image.
+These steps need to be repeated every time you change the Dockerfile and rebuild the image, for your AWS Batch jobs to run from the new docker image.
 
 ## Submitting Jobs
