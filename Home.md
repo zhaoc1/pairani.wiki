@@ -4,7 +4,7 @@ We build on AWS Batch and S3 to achieve elastic scaling for our workloads.  Our 
 
 ### Economies Of Scale
 
-With compute nodes, more is more.  We amortize high init costs (e.g. large reference downloads) and minimize I/O by using large instances with a lot of RAM.
+With compute nodes, on the other hand, we have found that more is more.  We amortize high init costs (e.g. large reference downloads) and minimize I/O by using large instances with a lot of RAM.
 
 We match our Batch queues to compute environments 1:1, side-stepping all prioritization and scheduling features of AWS Batch.  When we submit a job to a queue, we know exactly what type of instance our job will run on, and that it will be the only job running on that instance.
 
