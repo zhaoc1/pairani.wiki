@@ -41,7 +41,7 @@ Bandwidth is plentiful when streaming from S3.   Decompression speed is more val
 
 The [Dockerfile](https://github.com/czbiohub/pairani/blob/master/Dockerfile) in this repo brings together all tools needed by our jobs. 
 
-Running the following command will build an a Docker image from that and output the image id, which would look something like `9e2751db0b14`.
+Running the following command will build a Docker image from that and output the image id, which would look something like `9e2751db0b14`.
 ```
 docker build .
 ```
