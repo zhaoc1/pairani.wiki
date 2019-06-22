@@ -49,5 +49,45 @@ In order to use this docker image with AWS Batch, we need to upload it into the 
 ```
 aws ecr create-repository --repository-name pairani
 ```
+We may query AWS for some important details about that repository via the command
+```
+aws ecr describe-repositories --repository-name pairani
+```
+The answer would be something like
+```
+{
+    "repositories": [
+        {
+            "repositoryArn": "arn:aws:ecr:us-west-2:NNNNNNNNNNNN:repository/pairani",
+            "registryId": "NNNNNNNNNNNN",
+            "repositoryName": "pairani",
+            "repositoryUri": "NNNNNNNNNNNN.dkr.ecr.us-west-2.amazonaws.com/pairani",
+            "createdAt": 1561082524.0
+        }
+    ]
+}
+```
+where `NNNNNNNNNNNN` would be the actual repository Id.   We need these details in order to upload the docker image we've built above into the repository.  The steps to for that are as follows.
+
+*  First, tag the docker image with the `repositoryArn` value above, appending `:latest` to it.   You will need the image id output by docker build, which in our example above was `9e2751db0b14`.   The command would like like this:
+```
+docker tag 9e2751db0b14 NNNNNNNNNNNN.dkr.ecr.us-west-2.amazonaws.com/pairani:latest
+```
+
+* Next, before you can upload the image, you must authenticate to ECR.  This is done via the command
+```
+aws --profile biohub ecr get-login --region us-west-2 --no-include-email
+```
+The output of that command would be another command that you must copy/paste and execute.  It would look like
+```
+docker login -u AWS -p <......very long key......> https://NNNNNNNNNNNN.dkr.ecr.us-west-2.amazonaws.com
+```
+
+* Finally, you can upload the docker image by running
+```
+docker push NNNNNNNNNNNN.dkr.ecr.us-west-2.amazonaws.com/pairani:latest
+```
+
+These steps need to be repeated every time you change the Dockerfile and rebuild the image, for your AWS Batch to be able to pick up the changes and run their containers from the new image.
 
 ## Submitting Jobs
