@@ -67,7 +67,7 @@ The answer would be something like
     ]
 }
 ```
-where `NNNNNNNNNNNN` would be the actual repository Id.   We need these details in order to upload the docker image we've built above into the repository.  The steps to for that are as follows.
+where `NNNNNNNNNNNN` would be the actual repository Id.   We need these details in order to upload the docker image we've built above into the repository.  The steps are as follows.
 
 *  First, tag the docker image with the `repositoryArn` value above, appending `:latest` to it.   You will need the image id output by docker build, which in our example above was `9e2751db0b14`.   The command would like like this:
 ```
@@ -76,7 +76,7 @@ docker tag 9e2751db0b14 NNNNNNNNNNNN.dkr.ecr.us-west-2.amazonaws.com/pairani:lat
 
 * Next, before you can upload the image, you must authenticate to ECR.  This is done via the command
 ```
-aws --profile biohub ecr get-login --region us-west-2 --no-include-email
+aws ecr get-login --region us-west-2 --no-include-email
 ```
 The output of that command would be another command that you must copy/paste and execute.  It would look like
 ```
