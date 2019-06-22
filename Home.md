@@ -1,31 +1,35 @@
 ## Compute Architecture And Philosophy
 
-We build on AWS Batch, but substantially restrict our use of its features in ways that maximize productivity and minimize costs for our workloads.
+We build on AWS Batch and S3 to achieve elastic scaling for our workloads.  Our goal is to reduce time to results without increasing cost.
 
-*  We use larger instances for jobs with 
+### Economies Of Scale
+
+In order to minimize cost and elapsed time, we match our Batch queues to compute environments 1:1, side-stepping all prioritization and scheduling features of AWS Batch.  We use two queues:
+
+  * The `pairani` queue is backed by a single homogeneous compute environment consisting entirely of high-resource instances, ideal for jobs with 
 
       * high memory requirements
-      * substantial init costs (such as large reference downloads)
+      * substantial init costs (e.g., large reference downloads)
       * high parallelism
 
-   We submit these jobs to our high-resource queue and compute environment, `pairani`.
+  * The `pairani-small` queue is backed by a single homogenous compute environment consisting entirely of low-resource instances, which we use for longer-running jobs with inherently low degree of parallelism.
 
-   Using larger instances for these jobs tends to amortize their init costs over more computation.
+###  No Container Packing
 
-*  We use smaller instances for longer-running jobs with inherently low degree of parallelism.
+We match our jobs to instances 1:1, opting out of the container packing features of AWS Batch.  That way, each of our jobs may use all the resources of the instance it's running on -- including "local" NVME devices, where big reference downloads left behind by a job may be used by subsequent jobs.
 
-   We submit these jobs to our low-resource queue and compute environment, `pairani-small`.
+When we submit a job to a queue, we know exactly what type of instance it will run on, and that it can use that entire instance.
 
-We match our jobs to instances 1:1, opting out of the container packing features of AWS Batch.  Each of our jobs may use all the resources of the instance it's running on, including all "local" NVME devices.  Big static reference downloads may persist on an instance from one job to the next.
-
-We match our queues to compute environments 1:1, opting out of the prioritization and scheduling features of AWS Batch.  The `pairani` queue is backed by a single homogeneous compute environment consisting entirely of high-resource instances.  Similar with `pairani-small`.  When we submit a job to a queue, we know exactly what type of instance it will run on, and that it can use that entire instance.
-
-We measure and monitor utilization before and after a computation is submitted to run in AWS Batch;  that way we know the optimal instance size for each job.
+###  Test Small, Scale Big
 
 We follow reasonable test practices -- we try our computations on a subset of input in order to catch most bugs before the computation executes at scale.
 
-We take full advantage of AWS scale for computations that have been so validated.  Our goal is to accelerate discovery, and parallel execution at scale is key.
+When ready, we take full advantage of AWS scale by briefly increasing minCapacity on the compute environments in order to ensure as many jobs as possible will run in parallel.
 
-## AWS Batch Setup
+###  Compute And Stream Directly To/From S3
 
+When possible, our jobs stream data directly from/to S3.  Downloading to a file makes sense only for reference data that will be used multiple times.
 
+## Managing Container Images
+
+## Submitting Jobs
