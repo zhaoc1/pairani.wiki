@@ -1,6 +1,6 @@
 ## Compute Architecture
 
-We build on AWS Batch and S3 to achieve elastic scaling for our workloads.  Our goal is to reduce time to results without noticeably increasing cost.  With AWS Batch, we have found that less is more -- we use only a small subset of its features, helping achieve predictable and consistent performance.
+We build on [AWS Batch](https://aws.amazon.com/batch/) and [https://aws.amazon.com/s3/](S3) to achieve elastic scaling for our workloads.  Our goal is to reduce time to results without noticeably increasing cost.  With AWS Batch, we have found that less is more -- we use only a small subset of its features, helping achieve predictable and consistent performance.
 
 ### Economies Of Scale
 
@@ -33,10 +33,21 @@ When ready, we take full advantage of AWS scale by briefly increasing minCapacit
 
 When possible, our jobs stream data directly from/to S3.  Downloading to a file makes sense only for reference data that will be used multiple times.
 
-###  LZ4 > GZIP > BZIP2
+###  LZ4 > BZIP2 > GZIP
 
 Bandwidth is plentiful when streaming from S3.   Decompression speed is more valuable than compression ratio.
 
 ## Managing Container Images
+
+The [Dockerfile](https://github.com/czbiohub/pairani/blob/master/Dockerfile) in this repo brings together all tools needed by our jobs. 
+
+Running the following command will build an a Docker image from that and output the image id, which would look something like `9e2751db0b14`.
+```
+docker build .
+```
+In order to use this docker image with AWS Batch, we need to upload it into the [AWS Elastic Container Registry](https://aws.amazon.com/ecr/) called `pairani` that we have created by running
+```
+aws ecr create-repository --repository-name pairani
+```
 
 ## Submitting Jobs
