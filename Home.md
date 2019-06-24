@@ -1,6 +1,6 @@
 ## Compute Architecture
 
-We build on [AWS Batch](https://aws.amazon.com/batch/) and [S3](https://aws.amazon.com/s3/) to achieve elastic scaling for our workloads.  Our goal is to reduce time to results without noticeably increasing cost.  With AWS Batch, we have found that "less is more" -- we use only a small subset of its features, helping achieve predictable and consistent performance.
+We build on [AWS Batch](https://aws.amazon.com/batch/) and [S3](https://aws.amazon.com/s3/) to achieve elastic scaling for our workloads.  Our goal is to reduce time to results without noticeably increasing cost.  With AWS Batch, we have found that less is more -- we use only a small subset of its features, helping achieve predictable and consistent performance.
 
 ### Economies Of Scale
 
