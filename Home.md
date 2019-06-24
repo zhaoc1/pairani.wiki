@@ -14,14 +14,15 @@ We match our Batch queues to compute environments 1:1, side-stepping all priorit
       * substantial init costs
       * high parallelism
 
-  * The `pairani-small` queue is backed by a single homogenous compute environment consisting entirely of low-resource instances, which we use for longer-running jobs with inherently low degree of parallelism.
-
-We may further optimize the small queue with additional compute environments depending on the nature of workloads that emerge.
+  * The `pairani-small` queue is used for longer-running jobs with inherently low degree of parallelism, and backed by a separate compute environment.
 
 
-###  No Container Packing
+###  Little To No Container Packing
 
-We match our jobs to instances 1:1, opting out of the container packing features of AWS Batch.  That way, each of our jobs may use all the resources of the instance it's running on -- including "local" NVME devices, where big reference downloads left behind by a job may be used by subsequent jobs.
+In the high resource `pairani` queue, we match jobs to instances 1:1, opting out of the container packing features of AWS Batch.  That way, each of our jobs may use all the resources of the instance it's running on -- including "local" NVME devices, where big reference downloads left behind by a job may be used by subsequent jobs.
+
+In the low resource `pairani-small` queue, we follow the same philosophy initially, but we leave open the possibility of container packing once we develop infra to cache and share reference data amongst multiple small jobs running on the same instance.
+
 
 ###  Test Small, Scale Big
 
