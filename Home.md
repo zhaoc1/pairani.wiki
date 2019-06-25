@@ -75,7 +75,7 @@ where `NNNNNNNNNNNN` would be the actual repository Id.   We need these details 
 docker tag 9e2751db0b14 NNNNNNNNNNNN.dkr.ecr.us-west-2.amazonaws.com/pairani:latest
 ```
 
-* Next, before you can upload the image, you must authenticate to ECR.  This is done via the command
+* Next, authenticate to ECR:
 ```
  aws ecr get-login --region us-west-2 --no-include-email | xargs -Icmd bash -c "cmd"
 ```
@@ -87,7 +87,7 @@ WARNING! BLAH! BLAH!
 Login Succeeded
 ```
 
-* Finally, you can upload the docker image by running
+* Finally, upload the docker image:
 ```
 docker push NNNNNNNNNNNN.dkr.ecr.us-west-2.amazonaws.com/pairani:latest
 ```
